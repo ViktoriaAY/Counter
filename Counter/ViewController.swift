@@ -84,7 +84,7 @@ private extension ViewController {
     enum PrintFuncButton {
         static let plusButtonTitle: String = "\n\(Date().normalDate) \(Const.valueChanged) на +1"
         static let minusButtonAction: String = "\n\(Date().normalDate) \(Const.valueChanged) на -1"
-        static let minusButtonActionGuard: String = "\n\(Date().normalDate) попытка уменьшить значение счётчика ниже 0"
+        static let minusButtonActionGuard: String = "\n\(Date().normalDate) Попытка уменьшить значение счётчика ниже 0"
         static let restartButtonAction: String = "\n\(Date().normalDate) Значение сброшено"
     }
 }
@@ -97,4 +97,5 @@ private extension Date {
         return normalDate
     }
 }
+
 
