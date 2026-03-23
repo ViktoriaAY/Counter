@@ -7,14 +7,14 @@
 
 import UIKit
 
-public enum ActionCounter {
+private enum ActionCounter {
     case plusAction
     case minusAction
     case resetAction
     case guardMinusAction
 }
 
-final class ViewController: UIViewController {
+final class CounterViewController: UIViewController {
     
     @IBOutlet weak var labelView: UILabel!
     @IBOutlet weak var textView: UITextView!
@@ -32,6 +32,7 @@ final class ViewController: UIViewController {
         super.viewDidLoad()
         
         setupUI()
+        graphicalParametersComponents()
     }
     
     private func setupUI() {
@@ -39,23 +40,26 @@ final class ViewController: UIViewController {
         textView.text = Const.counterTextView
         textView.isEditable = false
         textView.isScrollEnabled = true
-        restartButtonView.setImage(UIImage(systemName: "arrow.counterclockwise"), for: .normal)
-        plusButtonView.setImage(UIImage(systemName: "plus"), for: .normal)
-        minusButtonView.setImage(UIImage(systemName: "minus"), for: .normal)
     }
     
-    @IBAction func plusButtonAction(_ sender: UIButton) {
+    private func graphicalParametersComponents () {
+        restartButtonView.setImage(UIImage(systemName: Const.arrowIcon), for: .normal)
+        plusButtonView.setImage(UIImage(systemName: Const.plusIcon), for: .normal)
+        minusButtonView.setImage(UIImage(systemName: Const.minusIcon), for: .normal)
+    }
+    
+    @IBAction private func plusButtonAction(_ sender: UIButton) {
         counter += 1
         updateCounterHistory(action: .plusAction)
     }
     
-    @IBAction func minusButtonAction(_ sender: UIButton) {
+    @IBAction private func minusButtonAction(_ sender: UIButton) {
         guard counter > 0 else { return updateCounterHistory(action: .guardMinusAction) }
         counter -= 1
         updateCounterHistory(action: .minusAction)
     }
     
-    @IBAction func restartButtonAction(_ sender: UIButton) {
+    @IBAction private func restartButtonAction(_ sender: UIButton) {
         counter = 0
         updateCounterHistory(action: .resetAction)
     }
@@ -75,11 +79,14 @@ final class ViewController: UIViewController {
 }
    
     
-private extension ViewController {
+private extension CounterViewController {
     enum Const {
         static let counterTextLabel: String = "Значение счетчика:"
         static let counterTextView: String = "История изменений:"
         static let valueChanged: String = "Значение изменено"
+        static let plusIcon: String = "plus"
+        static let arrowIcon: String = "arrow.counterclockwise"
+        static let minusIcon: String = "minus"
     }
     enum PrintFuncButton {
         static let plusButtonTitle: String = "\n\(Date().normalDate) \(Const.valueChanged) на +1"
