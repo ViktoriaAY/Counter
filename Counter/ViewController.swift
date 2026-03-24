@@ -15,16 +15,15 @@ private enum ActionCounter {
 }
 
 final class CounterViewController: UIViewController {
-    
-    @IBOutlet weak var labelView: UILabel!
-    @IBOutlet weak var textView: UITextView!
-    @IBOutlet weak var plusButtonView: UIButton!
-    @IBOutlet weak var minusButtonView: UIButton!
-    @IBOutlet weak var restartButtonView: UIButton!
-    
+    @IBOutlet weak var label: UILabel!
+    @IBOutlet weak var textComponent: UITextView!
+    @IBOutlet weak var plusButtonComponent: UIButton!
+    @IBOutlet weak var minusButtonComponent: UIButton!
+    @IBOutlet weak var restartButtonComponent: UIButton!
+
     private var counter = 0 {
         didSet {
-            labelView.text = Const.counterTextLabel + " \(counter)"
+            label.text = Const.counterTextLabel + " \(counter)"
         }
     }
     
@@ -36,22 +35,23 @@ final class CounterViewController: UIViewController {
     }
     
     private func setupUI() {
-        labelView.text = Const.counterTextLabel + " \(counter)"
-        textView.text = Const.counterTextView
-        textView.isEditable = false
-        textView.isScrollEnabled = true
+        label.text = Const.counterTextLabel + " \(counter)"
+        textComponent.text = Const.counterTextView
+        textComponent.isEditable = false
+        textComponent.isScrollEnabled = true
     }
     
     private func graphicalParametersComponents () {
-        restartButtonView.setImage(UIImage(systemName: Const.arrowIcon), for: .normal)
-        plusButtonView.setImage(UIImage(systemName: Const.plusIcon), for: .normal)
-        minusButtonView.setImage(UIImage(systemName: Const.minusIcon), for: .normal)
+        restartButtonComponent.setImage(UIImage(systemName: Const.arrowIcon), for: .normal)
+        plusButtonComponent.setImage(UIImage(systemName: Const.plusIcon), for: .normal)
+        minusButtonComponent.setImage(UIImage(systemName: Const.minusIcon), for: .normal)
     }
     
     @IBAction private func plusButtonAction(_ sender: UIButton) {
         counter += 1
         updateCounterHistory(action: .plusAction)
     }
+
     
     @IBAction private func minusButtonAction(_ sender: UIButton) {
         guard counter > 0 else { return updateCounterHistory(action: .guardMinusAction) }
@@ -67,13 +67,13 @@ final class CounterViewController: UIViewController {
     private func updateCounterHistory(action: ActionCounter) {
         switch action {
             case .minusAction:
-            textView.text += PrintFuncButton.minusButtonAction
+            textComponent.text += PrintFuncButton.minusButtonAction
             case .plusAction:
-                textView.text += PrintFuncButton.plusButtonTitle
+            textComponent.text += PrintFuncButton.plusButtonTitle
             case .resetAction:
-                textView.text += PrintFuncButton.restartButtonAction
+            textComponent.text += PrintFuncButton.restartButtonAction
             case .guardMinusAction:
-                textView.text += PrintFuncButton.minusButtonActionGuard
+                textComponent.text += PrintFuncButton.minusButtonActionGuard
         }
     }
 }
